@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-12-03T09:22:30Z",
+  "server": "linux-gpu-server",
+  "python_torch_env": "python3 (PyTorch 2.11.0+cu128)",
+  "checkpoint": "experiments/checkpoints_fact_selection/best_dec_vcgat_v2.pt",
+  "random_seeds": [42, 123, 1, 7],
+  "executed_commands": [
+    "python research/theory_A/scripts/export_scores.py",
+    "python research/theory_A/tests/test_theory_A.py",
+    "python research/theory_A/scripts/run_theory_A.py",
+    "python research/theory_A/scripts/caption_intervention.py"
+  ],
+  "verification_status": {
+    "baseline_reproduction": "PASS (0.35006 -> 0.38990 exact to 5 decimals)",
+    "synthetic_tests": "PASS (6/6 tests in 0.010s)",
+    "ae1_to_ae7_cpu": "PASS",
+    "ae8_evidence_availability_cpu": "PASS",
+    "ae8_live_llm_generation_gpu": "SKIPPED_BLOCKED (GPU free VRAM = 395 MiB / 32607 MiB occupied by external process)"
+  }
+}
+

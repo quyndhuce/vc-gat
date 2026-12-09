@@ -1,0 +1,11 @@
+scope,predictor,mae,rmse,max_abs_err
+"All t in [0.01, 1.0]",pred_zero,0.00775,0.00937,0.01464
+"All t in [0.01, 1.0]",pred_global_EG,0.03559,0.05073,0.10971
+"All t in [0.01, 1.0]",pred_val_linear,0.00248,0.00294,0.00467
+"All t in [0.01, 1.0]",pred_val_quad,0.0068,0.01041,0.0253
+"All t in [0.01, 1.0]",pred_boundary_first_order,0.00562,0.00953,0.02326
+Local t <= 0.10,pred_zero,0.00195,0.0024,0.00418
+Local t <= 0.10,pred_global_EG,0.0038,0.00474,0.00825
+Local t <= 0.10,pred_val_linear,0.00122,0.0015,0.0026
+Local t <= 0.10,pred_val_quad,0.00076,0.00095,0.0017
+Local t <= 0.10,pred_boundary_first_order,0.0002,0.00023,0.00039

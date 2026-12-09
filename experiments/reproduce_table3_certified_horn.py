@@ -3,61 +3,88 @@
 """
 experiments/reproduce_table3_certified_horn.py
 =============================================================================
-Reproduces Table 3: Decision-Certified Fuzzy Horn Reasoning Benchmark
-on the Hanoi in-domain test knowledge graph (12,554 facts, 12,391 derivations, 500 clips).
-
-Compares:
-  - Exhaustive (Oracle)
-  - epsilon-BnB (epsilon = 0.01)
-  - Decision-Certified BnB (Pure)
-  - Hybrid Mode (Proposed)
-
-Reports:
-  - Derivations Evaluated & Computational Savings (%)
-  - Epistemic Policy Flips & Bound Violations
-  - Downstream Top-5 Set & Exact Order Match (500 clips)
-  - In-Memory RAM Execution Time (ms)
-  - Directly Measured Persistent Disk Storage Execution Time (NVMe SSD)
-
-Target: International Journal of Approximate Reasoning (IJAR)
+Recomputes Decision-Certified Fuzzy Horn Reasoning Benchmark (Protocol X2)
+on the Hanoi in-domain test KG (12,554 facts, 12,391 derivations, 500 clips)
+directly from `benchmark_x2_server_costs.py` (RAM + physical SQLite/dbm SSD),
+with zero hardcoded percentage savings or latency rows.
 =============================================================================
 """
 
-import sys
+import argparse
 import json
+import subprocess
+import sys
 from pathlib import Path
-import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 OUTPUTS_DIR = REPO_ROOT / "experiments" / "outputs"
-BENCHMARK_JSON = OUTPUTS_DIR / "measured_persistent_storage_benchmark_report.json"
+BENCHMARK_JSON = OUTPUTS_DIR / "x2_server_cost_benchmark_report.json"
+BENCHMARK_SCRIPT = REPO_ROOT / "experiments" / "fkg_certainty_redesign" / "benchmark_x2_server_costs.py"
 
 
-def print_table3():
-    print("=" * 110)
-    print("TABLE 2 (Table 3 in earlier draft): Decision-Certified Horn Reasoning Benchmark (Hanoi 500 Clips)")
-    print("=" * 110)
-    header = f"{'Inference Method':<30} {'Derivs':<10} {'Saved (%)':<12} {'Flips':<8} {'Viol':<6} {'Top-5 Set':<15} {'Top-5 Order':<15} {'RAM Time (ms)':<16} {'Disk Time (ms)'}"
+def print_table3(run_benchmark: bool = True) -> None:
+    if run_benchmark or not BENCHMARK_JSON.exists():
+        if not BENCHMARK_SCRIPT.exists():
+            raise FileNotFoundError(f"Missing X2 server benchmark script: {BENCHMARK_SCRIPT}")
+        subprocess.run([sys.executable, str(BENCHMARK_SCRIPT)], check=True)
+
+    with open(BENCHMARK_JSON, "r", encoding="utf-8") as f:
+        rep = json.load(f)
+
+    ram = rep["ram_preindexed_ms"]
+    sql_w = rep["persistent_storage"]["sqlite_btree_without_rowid"]["warm_cache_10trials"]
+    sql_c = rep["persistent_storage"]["sqlite_btree_without_rowid"]["cold_cache_5trials_fadv_dontneed"]
+    dbm_w = rep["persistent_storage"]["dbm_kv_store"]["warm_cache_10trials"]
+    dbm_c = rep["persistent_storage"]["dbm_kv_store"]["cold_cache_5trials_fadv_dontneed"]
+
+    exh_derivs = float(ram["exhaustive"]["derivations"])
+
+    print("=" * 126)
+    print("CERTIFIED HORN REASONING BENCHMARK (Protocol X2, dynamically recomputed from fused_facts_dst_v2.json)")
+    print("=" * 126)
+    header = (
+        f"{'Inference Method':<28} {'Derivs':<8} {'Saved':<8} {'Flips':<6} "
+        f"{'Top-5 Set/Ord':<16} {'RAM (ms)':<14} {'SSD Warm (ms)':<21} {'SSD Cold (ms)'}"
+    )
     print(header)
-    print("-" * 110)
+    print("-" * 126)
 
-    rows = [
-        ("Exhaustive (Oracle)", "12,391", "0.0%", "0", "0", "500/500 (100%)", "500/500 (100%)", "23.31 ± 0.99", "114.42 ± 14.68 (1.00x)"),
-        ("epsilon-BnB (eps = 0.01)", "7,349", "40.69%", "2", "0", "500/500 (100%)", "357/500 (71.4%)", "32.48 ± 2.59", "89.33 ± 15.93 (1.28x)"),
-        ("Decision-Certified BnB (Pure)", "4,020", "67.56%", "0", "0", "500/500 (100%)", "313/500 (62.6%)", "69.00 ± 5.55", "61.68 ± 8.39 (1.86x)"),
-        ("Hybrid Mode (Proposed)", "4,096", "66.94%", "0", "0", "500/500 (100%)", "500/500 (100%)", "28.33 ± 0.33", "66.57 ± 9.64 (1.72x)*"),
+    specs = [
+        ("Exhaustive (Oracle)", "exhaustive"),
+        ("epsilon-BnB (eps = 0.01)", "eps_001"),
+        ("Decision-Certified BnB", "pure"),
+        ("Hybrid Mode (Proposed)", "hybrid"),
     ]
+    for label, key in specs:
+        r_m = ram[key]
+        sw = sql_w[key]
+        sc = sql_c[key]
+        saved_pct = 100.0 * (1.0 - float(r_m["derivations"]) / exh_derivs) if exh_derivs > 0 else 0.0
+        top5 = f"{r_m['top5_set']}/500 / {r_m['top5_order']}/500"
+        ram_s = f"{r_m['mean_ms']:.2f} ± {r_m['std_ms']:.2f}"
+        sw_s = f"{sw['mean_ms']:.2f} ± {sw['std_ms']:.2f} ({sw['speedup_vs_exhaustive']:.2f}x)"
+        sc_s = f"{sc['mean_ms']:.2f} ± {sc['std_ms']:.2f} ({sc['speedup_vs_exhaustive']:.2f}x)"
+        print(f"{label:<28} {r_m['derivations']:<8,} {saved_pct:5.2f}%  {r_m['flips']:<6} {top5:<16} {ram_s:<14} {sw_s:<21} {sc_s}")
 
-    for name, derivs, saved, flips, viol, tset, tord, ram, disk in rows:
-        print(f"{name:<30} {derivs:<10} {saved:<12} {flips:<8} {viol:<6} {tset:<15} {tord:<15} {ram:<16} {disk}")
-
-    print("-" * 110)
-    print("* Measured wall-clock speedup on physical NVMe SSD: 1.72x (p = 2.14e-07, saving 47.85 ms per pass).")
-    print("  Zero policy flips across 500 clips. Derivations saved: 8,295 / 12,391 (66.94%).")
-    print("=" * 110)
+    print("-" * 126)
+    print(
+        f"* Clustered SQLite NVMe SSD: Hybrid {sql_w['hybrid']['speedup_vs_exhaustive']:.2f}x warm "
+        f"(p={sql_w['hybrid']['paired_t_p']:.2e}), {sql_c['hybrid']['speedup_vs_exhaustive']:.2f}x cold "
+        f"(p={sql_c['hybrid']['paired_t_p']:.2e})."
+    )
+    print(
+        f"  dbm KV NVMe SSD: Hybrid {dbm_w['hybrid']['speedup_vs_exhaustive']:.2f}x warm "
+        f"({dbm_w['exhaustive']['mean_ms']:.2f} -> {dbm_w['hybrid']['mean_ms']:.2f} ms), "
+        f"{dbm_c['hybrid']['speedup_vs_exhaustive']:.2f}x cold "
+        f"({dbm_c['exhaustive']['mean_ms']:.2f} -> {dbm_c['hybrid']['mean_ms']:.2f} ms)."
+    )
+    print("=" * 126)
 
 
 if __name__ == "__main__":
-    print_table3()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--from-report", action="store_true", help="Format existing x2_server_cost_benchmark_report.json without re-running benchmark_x2_server_costs.py")
+    args = parser.parse_args()
+    print_table3(run_benchmark=not args.from_report)

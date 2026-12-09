@@ -10,8 +10,9 @@ Executes 10 independent trials comparing:
   - Pure Decision-Certified BnB
   - Hybrid Proposed Mode
 
-Measures both In-Memory RAM/Cache latency and Physical NVMe SSD B-Tree disk latency,
-computing the empirical crossover point (t_crossover = 605 ns).
+Measures In-Memory pre-indexed RAM latency, Physical NVMe SSD latency across
+both Warm and Cold (POSIX_FADV_DONTNEED) OS caches (SQLite WITHOUT ROWID and dbm),
+and M0 Stage 3 fallback overhead.
 
 Target: International Journal of Approximate Reasoning (IJAR)
 =============================================================================
@@ -22,7 +23,7 @@ import subprocess
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = REPO_ROOT / "experiments" / "fkg_certainty_redesign" / "benchmark_measured_persistent_storage.py"
+SCRIPT = REPO_ROOT / "experiments" / "fkg_certainty_redesign" / "benchmark_x2_server_costs.py"
 
 def main():
     if not SCRIPT.exists():

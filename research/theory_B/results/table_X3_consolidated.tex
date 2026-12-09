@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Consolidated anytime dependency envelope refinement ($k\in\{0,1,2,3\}$) on X3b ($N=98$, $3\le|C|\le20$) and complex facts ($|C|>20$: $N=133$ conditioning, $N=111$ completed exact WMC checks).}
+\label{tab:x3_consolidated}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+\textbf{Cohort} & \textbf{Step} & \textbf{Mean $W_k$} & \textbf{Med.\ $W_k$} & \textbf{Resolved (\%)} & \textbf{Cont.\ viol.} & \textbf{Latency (ms)} \\
+\midrule
+X3b ($N=98$) & $k=0$ & 0.1521 & 0.1233 & 81.6\% & 0 & 0.04 \\
+X3b ($N=98$) & $k=1$ & 0.0587 & 0.0314 & 94.9\% & 0 & 0.11 \\
+X3b ($N=98$) & $k=2$ & 0.0384 & 0.0069 & 94.9\% & 0 & 0.24 \\
+X3b ($N=98$) & $k=3$ & 0.0290 & 0.0031 & 96.9\% & 0 & 0.51 \\
+\midrule
+Complex ($N=111$ WMC) & $k=0$ & 0.3546 & 0.3252 & 49.5\% & 0 & -- \\
+Complex ($N=111$ WMC) & $k=1$ & 0.1154 & 0.0375 & 82.0\% & 0 & -- \\
+Complex ($N=111$ WMC) & $k=2$ & 0.0905 & 0.0120 & 85.6\% & 0 & -- \\
+Complex ($N=111$ WMC) & $k=3$ & 0.0777 & 0.0101 & 86.5\% & 0 & 344.6 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -500,10 +500,9 @@ def run_x4a(claims: List[Dict[str, Any]]):
     fig_path = FIGURES_DIR / "fig_x4.svg"
     fig.savefig(fig_path, format="svg", bbox_inches="tight")
     fig.savefig(fig_path.with_suffix(".pdf"), format="pdf", bbox_inches="tight")
-    # Also copy to els-cas-templates 2/figs/
-    dest_paper = Path("/Users/quynd/Downloads/els-cas-templates 2/figs/fig_x4.pdf")
-    if dest_paper.parent.exists():
-        fig.savefig(dest_paper, format="pdf", bbox_inches="tight")
+    paper_figs_dir = os.environ.get("PAPER_FIGS_DIR")
+    if paper_figs_dir and Path(paper_figs_dir).exists():
+        fig.savefig(Path(paper_figs_dir) / "fig_x4.pdf", format="pdf", bbox_inches="tight")
     plt.close(fig)
     LOGGER.info("Saved Figure X4 to %s", fig_path)
 
@@ -814,9 +813,9 @@ def run_x5(claims: List[Dict[str, Any]]):
     fig_path = FIGURES_DIR / "fig_x5.svg"
     fig.savefig(fig_path, format="svg", bbox_inches="tight")
     fig.savefig(fig_path.with_suffix(".pdf"), format="pdf", bbox_inches="tight")
-    dest_paper = Path("/Users/quynd/Downloads/els-cas-templates 2/figs/fig_x5.pdf")
-    if dest_paper.parent.exists():
-        fig.savefig(dest_paper, format="pdf", bbox_inches="tight")
+    paper_figs_dir = os.environ.get("PAPER_FIGS_DIR")
+    if paper_figs_dir and Path(paper_figs_dir).exists():
+        fig.savefig(Path(paper_figs_dir) / "fig_x5.pdf", format="pdf", bbox_inches="tight")
     plt.close(fig)
     LOGGER.info("Saved Figure X5 to %s", fig_path)
 

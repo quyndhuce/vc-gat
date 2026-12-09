@@ -67,10 +67,9 @@ HCMC_300_DATASET_PATH = REPO_ROOT / "data" / "hcmc_benchmark" / "hcmc_300_x5_dat
 HN_CACHED_BASELINES = REPO_ROOT / "data" / "caption_dataset" / "test_500_balanced_all_models_captions_scientific_vcgat.json"
 HCMC_CACHED_BASELINES = REPO_ROOT / "data" / "hcmc_benchmark" / "hcmc_300_decoupled_captions.json"
 
+import os
 CHECKPOINT_DIR = REPO_ROOT / "experiments" / "checkpoints_caption" / "qwen25_3b_certainty_lora"
-BASE_MODEL_PATH = Path("/home/nguyendinhquy/.cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1")
-if not BASE_MODEL_PATH.exists():
-    BASE_MODEL_PATH = Path("Qwen/Qwen2.5-3B-Instruct")
+BASE_MODEL_PATH = Path(os.environ.get("QWEN25_BASE_MODEL_PATH", "Qwen/Qwen2.5-3B-Instruct"))
 
 
 def load_manifest(path: Path) -> List[Dict[str, Any]]:

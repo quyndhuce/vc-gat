@@ -12,8 +12,8 @@
 # =============================================================================
 
 TRIGGER_FILE="/tmp/release_vram"
-PYTHON="/home/nguyendinhquy/miniconda3/envs/qwen_graph/bin/python"
-HOLDER_DIR="/home/nguyendinhquy/graph-tourism/fuzzy_graph"
+PYTHON="${PYTHON_BIN:-python3}"
+HOLDER_DIR="${VRAM_HOLDER_DIR:-.}"
 
 case "$1" in
     pause|release|free)

@@ -35,7 +35,7 @@ from typing import Any, Dict, List, Set, Tuple
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 LOGGER = logging.getLogger("CertifiedHornEarlyStopping")
 
-REPO_ROOT = Path("/Users/quynd/Downloads/TransMTL_OntoKG-main")
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 FUSED_PATH = REPO_ROOT / "experiments" / "fkg_certainty_redesign" / "fused_facts_dst_v2.json"
 OUTPUT_REPORT_PATH = REPO_ROOT / "experiments" / "outputs" / "certified_horn_early_stopping_report.json"
 

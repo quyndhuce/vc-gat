@@ -1,0 +1,206 @@
+{
+  "n_clips": 100,
+  "n_parent_videos": 60,
+  "systems": {
+    "E5_Base": {
+      "ASSERT": {
+        "P_Assert": {
+          "n_valid": 100,
+          "raw_mean": 0.47,
+          "boot_mean": 0.4704,
+          "boot_std": 0.058,
+          "ci_low": 0.3579,
+          "ci_high": 0.5833
+        },
+        "P_Hedge": {
+          "n_valid": 100,
+          "raw_mean": 0.02,
+          "boot_mean": 0.0201,
+          "boot_std": 0.0139,
+          "ci_low": 0.0,
+          "ci_high": 0.051
+        },
+        "P_Omit": {
+          "n_valid": 100,
+          "raw_mean": 0.51,
+          "boot_mean": 0.5095,
+          "boot_std": 0.0567,
+          "ci_low": 0.4,
+          "ci_high": 0.619
+        }
+      },
+      "HEDGE": {
+        "P_Assert": {
+          "n_valid": 100,
+          "raw_mean": 0.39,
+          "boot_mean": 0.3902,
+          "boot_std": 0.0483,
+          "ci_low": 0.2963,
+          "ci_high": 0.4886
+        },
+        "P_Hedge": {
+          "n_valid": 100,
+          "raw_mean": 0.02,
+          "boot_mean": 0.02,
+          "boot_std": 0.0138,
+          "ci_low": 0.0,
+          "ci_high": 0.051
+        },
+        "P_Omit": {
+          "n_valid": 100,
+          "raw_mean": 0.59,
+          "boot_mean": 0.5898,
+          "boot_std": 0.0489,
+          "ci_low": 0.4909,
+          "ci_high": 0.6842
+        }
+      },
+      "eta_AH_Assert_reduction": {
+        "n_valid": 100,
+        "raw_diff": 0.08,
+        "boot_diff": 0.0803,
+        "ci_low": -0.0323,
+        "ci_high": 0.1978,
+        "p_two_sided": 0.197
+      },
+      "Delta_Hedge_gain": {
+        "n_valid": 100,
+        "raw_diff": 0.0,
+        "boot_diff": -0.0,
+        "ci_low": -0.0404,
+        "ci_high": 0.0396,
+        "p_two_sided": 1.0
+      },
+      "Delta_Omit_gain": {
+        "n_valid": 100,
+        "raw_diff": 0.08,
+        "boot_diff": 0.0803,
+        "ci_low": -0.0202,
+        "ci_high": 0.1845,
+        "p_two_sided": 0.145
+      },
+      "paired_transition_counts_100": {
+        "ASSERT_to_ASSERT": 32,
+        "ASSERT_to_HEDGE": 2,
+        "ASSERT_to_OMIT": 13,
+        "HEDGE_to_ASSERT": 1,
+        "HEDGE_to_OMIT": 1,
+        "OMIT_to_ASSERT": 6,
+        "OMIT_to_OMIT": 45
+      }
+    },
+    "E6_LoRA": {
+      "ASSERT": {
+        "P_Assert": {
+          "n_valid": 100,
+          "raw_mean": 0.51,
+          "boot_mean": 0.5106,
+          "boot_std": 0.0523,
+          "ci_low": 0.4078,
+          "ci_high": 0.6122
+        },
+        "P_Hedge": {
+          "n_valid": 100,
+          "raw_mean": 0.12,
+          "boot_mean": 0.1199,
+          "boot_std": 0.0363,
+          "ci_low": 0.0543,
+          "ci_high": 0.1944
+        },
+        "P_Omit": {
+          "n_valid": 100,
+          "raw_mean": 0.37,
+          "boot_mean": 0.3695,
+          "boot_std": 0.0554,
+          "ci_low": 0.2632,
+          "ci_high": 0.4808
+        }
+      },
+      "HEDGE": {
+        "P_Assert": {
+          "n_valid": 100,
+          "raw_mean": 0.32,
+          "boot_mean": 0.3203,
+          "boot_std": 0.0522,
+          "ci_low": 0.219,
+          "ci_high": 0.4272
+        },
+        "P_Hedge": {
+          "n_valid": 100,
+          "raw_mean": 0.15,
+          "boot_mean": 0.1501,
+          "boot_std": 0.0433,
+          "ci_low": 0.0714,
+          "ci_high": 0.2396
+        },
+        "P_Omit": {
+          "n_valid": 100,
+          "raw_mean": 0.53,
+          "boot_mean": 0.5295,
+          "boot_std": 0.0552,
+          "ci_low": 0.4211,
+          "ci_high": 0.6381
+        }
+      },
+      "eta_AH_Assert_reduction": {
+        "n_valid": 100,
+        "raw_diff": 0.19,
+        "boot_diff": 0.1903,
+        "ci_low": 0.0882,
+        "ci_high": 0.2946,
+        "p_two_sided": 0.0
+      },
+      "Delta_Hedge_gain": {
+        "n_valid": 100,
+        "raw_diff": 0.03,
+        "boot_diff": 0.0302,
+        "ci_low": -0.0674,
+        "ci_high": 0.1277,
+        "p_two_sided": 0.6112
+      },
+      "Delta_Omit_gain": {
+        "n_valid": 100,
+        "raw_diff": 0.16,
+        "boot_diff": 0.16,
+        "ci_low": 0.0889,
+        "ci_high": 0.2376,
+        "p_two_sided": 0.0
+      },
+      "paired_transition_counts_100": {
+        "ASSERT_to_ASSERT": 27,
+        "ASSERT_to_HEDGE": 12,
+        "ASSERT_to_OMIT": 12,
+        "HEDGE_to_ASSERT": 5,
+        "HEDGE_to_HEDGE": 3,
+        "HEDGE_to_OMIT": 4,
+        "OMIT_to_OMIT": 37
+      }
+    }
+  },
+  "diff_in_diff_E6_minus_E5": {
+    "eta_AH_diff": {
+      "n_valid": 100,
+      "raw_diff": 0.11,
+      "boot_diff": 0.11,
+      "ci_low": -0.0417,
+      "ci_high": 0.2574,
+      "p_two_sided": 0.1702
+    },
+    "Delta_Hedge_diff": {
+      "n_valid": 100,
+      "raw_diff": 0.03,
+      "boot_diff": 0.0303,
+      "ci_low": -0.0696,
+      "ci_high": 0.1313,
+      "p_two_sided": 0.6228
+    },
+    "Delta_Omit_diff": {
+      "n_valid": 100,
+      "raw_diff": 0.08,
+      "boot_diff": 0.0797,
+      "ci_low": -0.0283,
+      "ci_high": 0.1863,
+      "p_two_sided": 0.166
+    }
+  }
+}

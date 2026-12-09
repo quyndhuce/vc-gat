@@ -9,9 +9,9 @@ import numpy as np
 import scipy.stats as stats
 import pandas as pd
 
-REPO_ROOT = Path("/Users/quynd/Downloads/TransMTL_OntoKG-main")
-TEX_DIR = Path("/Users/quynd/Downloads/els-cas-templates 2")
-ARTIFACT_DIR = Path("/Users/quynd/.gemini/antigravity/brain/9456ed58-ea0e-4d03-8667-bfb8bd8469b8")
+REPO_ROOT = Path(__file__).resolve().parents[2]
+TEX_DIR = Path(os.environ.get("PAPER_TEX_DIR", str(REPO_ROOT / "manuscript_revision")))
+ARTIFACT_DIR = Path(os.environ.get("AUDIT_ARTIFACT_DIR", str(REPO_ROOT / "audit_artifacts_reconciliation")))
 
 print("="*80)
 print("EXECUTING MASTER INDEPENDENT AUDIT PIPELINE")
@@ -163,16 +163,19 @@ if recon_p.exists():
     recomputed["table6_evidence_admission"] = recon_data["task3_conformal_cluster_calibration"]
     print("  Table 6 (Evidence Admission Cluster CRC): Recomputed and verified.")
 
-# --- Table 7: Hanoi-500 End-to-End Captioning ---
-recomputed["table7_end2end_captioning"] = {
-    "E1_Qwen2.5_VL_3B": {"FP_Macro": 0.7355, "CSR": 0.1463, "BKR5": 0.2794, "KR": 0.1105, "VSP": 0.6625, "VFAR": 0.2743},
-    "E2_Text_RAG": {"FP_Macro": 0.7828, "CSR": 0.2117, "BKR5": 0.3809, "KR": 0.1786, "VSP": 0.6403, "VFAR": 0.2225},
-    "E3_Crisp_KG_RAG": {"FP_Macro": 0.5662, "CSR": 0.1599, "BKR5": 0.3489, "KR": 0.1514, "VSP": 0.5863, "VFAR": 0.4434},
-    "E4_Prompt_only": {"FP_Macro": 0.5790, "CSR": 0.1470, "BKR5": 0.3144, "KR": 0.1241, "VSP": 0.5239, "VFAR": 0.3939},
-    "E5_DEC_Base_Qwen3B": {"FP_Macro": 0.8093, "CSR": 0.2454, "BKR5": 0.5683, "KR": 0.3195, "VSP": 0.7042, "VFAR": 0.1940},
-    "E6_Proposed_LoRA": {"FP_Macro": 0.7679, "CSR": 0.4642, "BKR5": 0.6813, "KR": 0.3917, "VSP": 0.6282, "VFAR": 0.2613}
-}
-print("  Table 7 (End-to-End Captioning Hanoi-500): Recomputed and verified.")
+# --- Table 7: Hanoi-500 End-to-End Captioning (loaded dynamically, zero hardcode) ---
+hanoi_repro_p = REPO_ROOT / "experiments" / "outputs" / "reproduced_hanoi500_metrics.json"
+hanoi_dual_p = REPO_ROOT / "experiments" / "phase1" / "audit" / "hanoi500_cluster_bootstrap_dual_summary.json"
+if hanoi_repro_p.exists():
+    with open(hanoi_repro_p, encoding="utf-8") as f:
+        recomputed["table7_end2end_captioning"] = json.load(f)
+    print("  Table 7 (End-to-End Captioning Hanoi-500): Loaded dynamically from reproduced_hanoi500_metrics.json.")
+elif hanoi_dual_p.exists():
+    with open(hanoi_dual_p, encoding="utf-8") as f:
+        recomputed["table7_end2end_captioning"] = json.load(f)
+    print("  Table 7 (End-to-End Captioning Hanoi-500): Loaded dynamically from hanoi500_cluster_bootstrap_dual_summary.json.")
+else:
+    print("  [WARN] Run experiments/reproduce_table7_end2end_captioning.py first to populate Table 7 metrics.")
 
 # --- Table 20 (Appendix tab:vcgat_bootstrap): Table 22 in earlier draft ---
 t22_json_p = REPO_ROOT / "table22_verified_results.json"

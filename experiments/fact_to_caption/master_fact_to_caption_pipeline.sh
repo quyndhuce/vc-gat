@@ -17,9 +17,9 @@ export PYTHONUNBUFFERED=1
 export CUDA_VISIBLE_DEVICES=0
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
-BASE_DIR="/home/nguyendinhquy/TransMTL_OntoKG-main"
+BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 CAPTION_DIR="$BASE_DIR/experiments/fact_to_caption"
-PYTHON="/home/nguyendinhquy/miniconda3/envs/qwen_graph/bin/python"
+PYTHON="${PYTHON_BIN:-python3}"
 LOG_FILE="$CAPTION_DIR/master_pipeline.log"
 VERIFIED_SFT="$CAPTION_DIR/sft_dataset_verified_train.json"
 
@@ -64,8 +64,8 @@ rm -f /tmp/release_vram
 sleep 3
 
 # Ensure app.py is running if it was stopped
-if ! pgrep -f "fuzzy_graph/app.py" > /dev/null; then
-    cd /home/nguyendinhquy/graph-tourism/fuzzy_graph
+if [ -n "${VRAM_HOLDER_DIR:-}" ] && [ -d "${VRAM_HOLDER_DIR}" ] && ! pgrep -f "fuzzy_graph/app.py" > /dev/null; then
+    cd "${VRAM_HOLDER_DIR}"
     nohup "$PYTHON" app.py > app.log 2>&1 &
     sleep 3
 fi

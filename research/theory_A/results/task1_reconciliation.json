@@ -1,0 +1,90 @@
+{
+  "r5_reconciliation": {
+    "paper_table4_reported_r5": 0.1746,
+    "theory_a_reproduced_r5_500": 0.2278,
+    "theory_a_r5_391_elig_only": 0.2913,
+    "note": "Table 4's 0.1746 cannot be reproduced from candidate_scores.parquet (0.2278 macro-500, 0.2913 macro-391, 0.1917 micro, 0.1882 F_alt-500); Theory A standardizes on 0.2278 (macro-500) and 0.2913 (macro-391)."
+  },
+  "ndcg_raw_vs_bootstrap": {
+    "raw_sample_mean_delta_500": 0.03984,
+    "cluster_bootstrap_mean_delta_60pv": {
+      "overall_ndcg5": {
+        "n_obs": 500,
+        "n_clusters": 60,
+        "mean_a": 0.3898986667335882,
+        "mean_b": 0.35006263014020556,
+        "diff_mean": 0.0391144533698809,
+        "ci_low": 0.009753450347696471,
+        "ci_high": 0.07435841295422832,
+        "p_raw": 0.0011998800119988001,
+        "cohen_d": 0.2978085977268346,
+        "p_holm": 0.0035996400359964006
+      },
+      "seen_ndcg5": {
+        "n_obs": 224,
+        "n_clusters": 41,
+        "mean_a": 0.5048557266957794,
+        "mean_b": 0.4592573488820159,
+        "diff_mean": 0.04527775801664368,
+        "ci_low": 0.01044177039218096,
+        "ci_high": 0.08799234528439416,
+        "p_raw": 0.0033996600339966003,
+        "cohen_d": 0.31625074884731624,
+        "p_holm": 0.006799320067993201
+      },
+      "unseen_ndcg5": {
+        "n_obs": 276,
+        "n_clusters": 19,
+        "mean_a": 0.2966001832860127,
+        "mean_b": 0.2614408294222146,
+        "diff_mean": 0.033641607779282746,
+        "ci_low": -0.00027573089418598087,
+        "ci_high": 0.08871162282729476,
+        "p_raw": 0.055394460553944605,
+        "cohen_d": 0.28185996631836646,
+        "p_holm": 0.055394460553944605
+      },
+      "pairwise_acc_clip": {
+        "n_obs": 391,
+        "n_clusters": 60,
+        "mean_a": 0.7663351324474779,
+        "mean_b": 0.755361119518792,
+        "diff_mean": 0.011119324400328342,
+        "ci_low": 0.005767977418578318,
+        "ci_high": 0.01807769187004848,
+        "p_raw": 0.00019998000199980003,
+        "cohen_d": 0.0,
+        "p_holm": 0.0007999200079992001
+      }
+    }
+  },
+  "eligibility_cohorts": {
+    "ranking_eligible_391": 391,
+    "caption_recall_eligible_377": 377,
+    "intersection": 363,
+    "ranking_only_391_minus_377": 28,
+    "caption_only_377_minus_391": 14
+  },
+  "f_gold_vs_f_alt": [
+    {
+      "reference": "F_gold (is_scene_gold)",
+      "n_clips_eval": 500,
+      "ndcg5_t0": 0.35006,
+      "ndcg5_t04": 0.3899,
+      "delta_ndcg5": 0.03984,
+      "pa_t0": 0.75536,
+      "pa_t04": 0.76634,
+      "delta_pa": 0.01097
+    },
+    {
+      "reference": "F_alt (expert_binary)",
+      "n_clips_eval": 412,
+      "ndcg5_t0": 0.27565,
+      "ndcg5_t04": 0.32426,
+      "delta_ndcg5": 0.04861,
+      "pa_t0": 0.75239,
+      "pa_t04": 0.75982,
+      "delta_pa": 0.00742
+    }
+  ]
+}

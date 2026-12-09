@@ -1,0 +1,18 @@
+task: "Theory A - Boundary-Conditioned Relational Ranking Dynamics for VC-GAT"
+target_venue: "International Journal of Approximate Reasoning (IJAR)"
+checkpoint:
+  path: "experiments/checkpoints_fact_selection/best_dec_vcgat_v2.pt"
+  delta_bound: 0.80
+  t_deployed: 0.40
+  dropout_eval: 0.0
+splits:
+  train: { clips: 194, candidate_rows: 33789 }
+  val: { clips: 92, candidate_rows: 16016 }
+  test_hanoi500: { clips: 500, parent_videos: 60, seen: 224, unseen: 276, candidate_rows: 78800 }
+protocols:
+  graph_scale_sweep: [0.0, 0.01, 0.025, 0.05, 0.10, 0.20, 0.30, 0.40, 0.60, 0.80, 1.00]
+  bandwidth_cv: "5-fold parent-video grouped CV on val"
+  bootstrap: { unit: "parent_video_id", resamples: 10000, correction: "Holm-Bonferroni", seed: 42 }
+  negative_controls: ["deployed_t040", "zero_residual", "sign_reversed", "shuffled_within_clip", "gate_fixed_mean"]
+  references: ["F_gold (is_scene_gold)", "F_alt (expert_binary)"]
+

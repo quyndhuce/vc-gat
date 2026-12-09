@@ -53,3 +53,27 @@ legacy_archive/
 scripts/gdrive_oauth_flow.py
 *.token
 *.secret
+
+# Non-paper modules, local demos, manuscript drafts, and internal review/audit artifacts
+demo/
+demo_extract_graph.py
+manuscript_revision/
+main.pdf
+OntoKG_EN/
+OvSGTR/
+docs/audit_reports/
+research/manuscript_revision/
+research/explanatory_diagnostics/
+research/theory_ABC_synthesis.md
+research/run_cpu_pending_jobs.py
+research/run_gpu_bundle.py
+research/theory_*/logs/
+research/theory_*/*.md
+research/theory_*/*.tex
+experiments/fact_selection_benchmark/eval_llava_next_hanoi500.py
+experiments/fact_to_caption/eval_dpo_phase1.py
+experiments/fact_to_caption/train_qwen25_3b_dpo.py
+experiments/fact_to_caption/select_and_eval_final.py
+experiments/fact_to_caption/select_on_full_val86.py
+experiments/audit/run_unified_valsel_audit.py
+

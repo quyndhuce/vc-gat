@@ -49,7 +49,17 @@ with open(PHASE1_DIR / "hcmc" / "captions.jsonl") as f:
 with open(REPO_ROOT / "scene_conditioned_gold" / "outputs" / "fgold_test_800_clips.json") as f:
     fgold_all = json.load(f)["clips"]
 
-with open(REPO_ROOT / "results" / "two_level_silver_reference_train_val" / "test_500_canonical_scene_graphs.json") as f:
+_sg_primary = REPO_ROOT / "results" / "two_level_silver_reference_train_val" / "test_500_canonical_scene_graphs.json"
+_sg_legacy = REPO_ROOT / "legacy_archive" / "data_label_generation_pipeline" / "two_level_silver_reference_train_val" / "test_500_canonical_scene_graphs.json"
+if _sg_primary.exists():
+    _sg_path = _sg_primary
+elif _sg_legacy.exists():
+    _sg_path = _sg_legacy
+else:
+    raise FileNotFoundError(
+        f"Missing Hanoi canonical scene graphs at {_sg_primary} or {_sg_legacy}"
+    )
+with open(_sg_path) as f:
     hn_sg_map = json.load(f)
 
 hcmc_sg_map = {}
