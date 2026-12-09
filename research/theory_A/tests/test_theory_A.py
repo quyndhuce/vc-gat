@@ -127,6 +127,49 @@ class TestTheoryA(unittest.TestCase):
         self.assertGreaterEqual(aT, a0)
         self.assertLess(nT, n0)
 
+    def test_07_endpoint_exact_tie_at_tmax(self):
+        # Verify exact Eq. (9) behavior when candidates tie exactly at t_max = 0.40:
+        # F(t) - F(0) uses the deterministic identifier order at t_max rather than F(t_max^+).
+        t_max = 0.40
+        # Case (a): Two candidates tie at t_max=0.40, and identifier order matches t^- -> delta_endpoint == 0
+        # Note: use exact floating values where v[i] + 0.40 * b[i] == 1.0 identically.
+        b_a = np.array([0.0, 1.0, -1.0])
+        v_a = 1.0 - t_max * b_a
+        v_a = np.array([1.0, float(1.0 - 0.40 * 1.0), 0.2])  # item0 & item1 hit exactly 1.0 at t=0.40
+        self.assertEqual(v_a[0] + t_max * b_a[0], v_a[1] + t_max * b_a[1])
+        dec_a = exact_topk_crossing_decomposition(["fA", "fB", "fC"], v_a, b_a, np.array([1, 0, 0]), k=1, t_max=t_max)
+        self.assertLess(dec_a["decomp_err"], 1e-12)
+        self.assertEqual(dec_a["delta_endpoint"], 0.0)
+        self.assertEqual(dec_a["obs_delta_ndcg"], 0.0)  # would be -1.0 if evaluated at t^+!
+
+        # Case (b): Same trajectories, reversed IDs ("fB" beats "fA") so ID order matches t^+ -> delta_endpoint < 0
+        dec_b = exact_topk_crossing_decomposition(["fZ", "fA", "fC"], v_a, b_a, np.array([1, 0, 0]), k=1, t_max=t_max)
+        self.assertLess(dec_b["decomp_err"], 1e-12)
+        self.assertEqual(dec_b["delta_endpoint"], -1.0)
+        self.assertEqual(dec_b["obs_delta_ndcg"], -1.0)
+
+        # Case (c): Three-way exact tie at t_max=0.40 where ID order at t_max differs from BOTH t^- and t^+
+        b_c = np.array([-2.5, 0.0, 2.5])
+        v_c = np.array([1.0 - t_max * (-2.5), 1.0, 1.0 - t_max * 2.5])
+        self.assertEqual(v_c[0] + t_max * b_c[0], v_c[1] + t_max * b_c[1])
+        self.assertEqual(v_c[1] + t_max * b_c[1], v_c[2] + t_max * b_c[2])
+        # t^- order: [fB(-1 slope -> 1.4-0.4=1), fA(0), fC(+1)] ; ID order: [fA(idx1), fB(idx0), fC(idx2)]
+        # t^+ order: [fC(idx2), fA(idx1), fB(idx0)] -> ID order != t^- and ID order != t^+
+        dec_c = exact_topk_crossing_decomposition(["fB", "fA", "fC"], v_c, b_c, np.array([0, 1, 0]), k=1, t_max=t_max)
+        self.assertLess(dec_c["decomp_err"], 1e-12)
+        self.assertEqual(dec_c["delta_endpoint"], 1.0)
+        self.assertEqual(dec_c["obs_delta_ndcg"], 1.0)
+
+        # Case (d): Combined t=0 tie + interior crossing + exact endpoint tie at t_max=0.40
+        fids_d = ["fC", "fB", "fA", "fD"]
+        b_d = np.array([0.5, -0.5, 1.0, 0.0])
+        v_d = np.array([1.0, 1.0, 1.0 - t_max * 1.0, 1.0])
+        self.assertEqual(v_d[2] + t_max * b_d[2], v_d[3] + t_max * b_d[3])
+        dec_d = exact_topk_crossing_decomposition(fids_d, v_d, b_d, np.array([0, 1, 1, 0]), k=2, t_max=t_max)
+        self.assertLess(dec_d["decomp_err"], 1e-12)
+        self.assertNotEqual(dec_d["delta_zero_plus"], 0.0)
+        self.assertNotEqual(dec_d["delta_endpoint"], 0.0)
+
 
 def export_synthetic_summary():
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestTheoryA)

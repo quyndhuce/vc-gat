@@ -233,6 +233,9 @@ python3 tests/test_checkpoint_hashes.py
 
 # Verify theoretical properties (Witness A1, C1/C2, Harris-FKG, BnB, CRC, persistent store)
 python3 -m unittest discover tests/
+
+# Verify Theory A synthetic properties (7/7 scenarios, including exact endpoint ties at t=0.40)
+python3 research/theory_A/tests/test_theory_A.py
 ```
 
 ### 5. One-Click Master Reproduction on Server (Level 1 + Level 2)
@@ -269,6 +272,8 @@ Recomputes paired Cross-Attention vs.\ VC-GAT cluster bootstrap statistics acros
 python3 experiments/reproduce_table5_vcgat_ranking.py
 # Or re-run VC-GAT / Cross-Attention checkpoint forward passes before bootstrapping:
 python3 experiments/reproduce_table5_vcgat_ranking.py --from-checkpoints
+# Audit 5-fold & matched-ratio strictly parent-video-disjoint Train/Val retraining (GPU/CPU):
+python3 research/theory_A/scripts/verify_pv_disjoint_split.py
 ```
 
 ### 4. Calibration, Bayes Utility Thresholds & Conformal Risk Control (Protocols X4a / X4b / X5)
